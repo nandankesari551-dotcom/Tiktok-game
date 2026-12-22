@@ -20,9 +20,16 @@
         <div><p class="eyebrow">Classic game</p><h1>Tic <span>Tac</span> Toe</h1></div>
         <button class="icon-button restart" type="button" aria-label="Restart game">↻</button>
       </header>
+      <p class="customize-help">Tap an emoji below to choose your own for that player</p>
       <section class="players" aria-label="Players">
-        <div class="player active" id="player-x"><span class="player-mark x-mark">X</span><span class="player-name">Player 1</span></div>
-        <div class="player" id="player-o"><span class="player-mark o-mark">O</span><span class="player-name">Player 2</span></div>
+        <div class="player active" id="player-x">
+          <input class="player-mark x-mark emoji-input" id="emoji-x" aria-label="Custom emoji for Player 1" title="Click to enter or paste your own emoji" value="😎" autocomplete="off">
+          <span class="player-name">Player 1 <small>Tap to change</small></span>
+        </div>
+        <div class="player" id="player-o">
+          <input class="player-mark o-mark emoji-input" id="emoji-o" aria-label="Custom emoji for Player 2" title="Click to enter or paste your own emoji" value="🚀" autocomplete="off">
+          <span class="player-name">Player 2 <small>Tap to change</small></span>
+        </div>
       </section>
       <p id="status" class="status" aria-live="polite">Player 1, make your move</p>
       <div class="board" aria-label="Tic Tac Toe board">

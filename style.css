@@ -156,6 +156,13 @@ svg {
   gap: 10px;
 }
 
+.customize-help {
+  margin: 0 0 8px;
+  color: var(--muted);
+  text-align: center;
+  font-size: .78rem;
+}
+
 .player {
   display: flex;
   align-items: center;
@@ -186,17 +193,37 @@ svg {
 
 .player-mark {
   display: grid;
-  width: 30px;
+  width: 42px;
   height: 30px;
+  padding: 0;
   place-items: center;
   border-radius: 9px;
-  font-size: 1.15rem;
+  border: 0;
+  text-align: center;
+  font-size: 1.05rem;
   font-weight: 800;
+  outline: none;
+}
+
+.emoji-input {
+  cursor: text;
+  caret-color: transparent;
+}
+
+.emoji-input:focus {
+  box-shadow: 0 0 0 2px rgba(255,255,255,.65);
 }
 
 .x-mark { color: var(--cyan); background: rgba(85,230,255,.12); }
 .o-mark { color: var(--pink); background: rgba(255,102,204,.12); }
 .player-name { font-size: .88rem; font-weight: 600; }
+.player-name small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: .62rem;
+  font-weight: 400;
+}
 
 .status {
   min-height: 24px;

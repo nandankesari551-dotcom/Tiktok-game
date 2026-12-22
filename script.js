@@ -9,8 +9,21 @@ const cells = [...document.querySelectorAll(".cell")];
 const status = document.getElementById("status");
 const playerX = document.getElementById("player-x");
 const playerO = document.getElementById("player-o");
+const emojiXInput = document.getElementById("emoji-x");
+const emojiOInput = document.getElementById("emoji-o");
 let currentPlayer = "X";
 let gameActive = true;
+
+function getPlayerEmoji(player) {
+  const input = player === "X" ? emojiXInput : emojiOInput;
+  return input.value.trim() || (player === "X" ? "X" : "O");
+}
+
+function refreshBoardEmojis() {
+  cells.forEach((cell, index) => {
+    cell.textContent = board[index] ? getPlayerEmoji(board[index]) : "";
+  });
+}
 
 function updateActivePlayer() {
   playerX.classList.toggle("active", gameActive && currentPlayer === "X");
@@ -166,11 +179,16 @@ cells.forEach((cell) => {
     if (!gameActive || board[index]) return;
 
     board[index] = currentPlayer;
-    cell.textContent = currentPlayer;
+    cell.textContent = getPlayerEmoji(currentPlayer);
     cell.classList.add(currentPlayer === "X" ? "x" : "o");
     finishMove(index);
   });
 });
+
+emojiXInput.addEventListener("input", refreshBoardEmojis);
+emojiOInput.addEventListener("input", refreshBoardEmojis);
+emojiXInput.addEventListener("focus", () => emojiXInput.select());
+emojiOInput.addEventListener("focus", () => emojiOInput.select());
 
 document.querySelectorAll(".restart").forEach((button) => {
   button.addEventListener("click", restart);
