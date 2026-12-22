@@ -20,7 +20,7 @@ function updateActivePlayer() {
 function celebrate() {
   const colors = ["#55e6ff", "#ff66cc", "#ffd166", "#91f5d1", "#ffffff"];
 
-  for (let burstIndex = 0; burstIndex < 5; burstIndex += 1) {
+  for (let burstIndex = 0; burstIndex < 7; burstIndex += 1) {
     setTimeout(() => {
       const burst = document.createElement("div");
       burst.className = "cracker-burst";
@@ -28,31 +28,31 @@ function celebrate() {
       burst.style.left = `${18 + burstIndex * 16 + (burstIndex % 2) * 4}%`;
       burst.style.top = `${24 + (burstIndex % 3) * 17}%`;
 
-      for (let i = 0; i < 22; i += 1) {
+      for (let i = 0; i < 28; i += 1) {
         const spark = document.createElement("i");
-        spark.style.setProperty("--angle", `${i * (360 / 22)}deg`);
-        spark.style.setProperty("--distance", `${75 + (i % 5) * 13}px`);
+        spark.style.setProperty("--angle", `${i * (360 / 28)}deg`);
+        spark.style.setProperty("--distance", `${95 + (i % 6) * 16}px`);
         spark.style.setProperty("--spark-color", colors[(i + burstIndex) % colors.length]);
         spark.style.animationDelay = `${(i % 4) * 18}ms`;
         burst.appendChild(spark);
       }
 
       document.body.appendChild(burst);
-      setTimeout(() => burst.remove(), 1500);
-    }, burstIndex * 130);
+      setTimeout(() => burst.remove(), 2200);
+    }, burstIndex * 170);
   }
 
-  for (let i = 0; i < 70; i += 1) {
+  for (let i = 0; i < 140; i += 1) {
     const confetti = document.createElement("i");
     confetti.className = "confetti-piece";
     confetti.style.left = `${Math.random() * 100}%`;
     confetti.style.background = colors[i % colors.length];
-    confetti.style.animationDuration = `${1.8 + Math.random() * 1.5}s`;
-    confetti.style.animationDelay = `${Math.random() * 0.35}s`;
+    confetti.style.animationDuration = `${2.8 + Math.random() * 2.2}s`;
+    confetti.style.animationDelay = `${Math.random() * 0.55}s`;
     confetti.style.setProperty("--drift", `${-120 + Math.random() * 240}px`);
     confetti.style.setProperty("--spin", `${360 + Math.random() * 720}deg`);
     document.body.appendChild(confetti);
-    setTimeout(() => confetti.remove(), 3800);
+    setTimeout(() => confetti.remove(), 6000);
   }
 }
 
@@ -81,7 +81,7 @@ function finishMove(index) {
   if (line) {
     gameActive = false;
     document.querySelector(".game-shell").classList.add("victory");
-    setTimeout(() => document.querySelector(".game-shell")?.classList.remove("victory"), 950);
+    setTimeout(() => document.querySelector(".game-shell")?.classList.remove("victory"), 2200);
     line.forEach((position, index) => {
       setTimeout(() => cells[position].classList.add("winner"), index * 150);
     });

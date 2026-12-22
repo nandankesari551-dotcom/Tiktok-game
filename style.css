@@ -318,21 +318,21 @@ svg {
 
 .cracker-burst i {
   position: absolute;
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--spark-color);
-  box-shadow: 0 0 8px var(--spark-color);
-  animation: burst-spark 900ms cubic-bezier(.1,.7,.2,1) both;
+  box-shadow: 0 0 12px 3px var(--spark-color);
+  animation: burst-spark 1100ms cubic-bezier(.1,.7,.2,1) both;
 }
 
 .confetti-piece {
   position: fixed;
   top: -20px;
   z-index: 49;
-  width: 9px;
-  height: 16px;
-  border-radius: 2px;
+  width: 11px;
+  height: 18px;
+  border-radius: 3px;
   pointer-events: none;
   animation: confetti-fall 2.5s linear both;
 }
@@ -388,9 +388,9 @@ svg {
 }
 
 @keyframes burst-spark {
-  0% { opacity: 1; transform: rotate(var(--angle)) translateX(0) scale(1); }
+  0% { opacity: 1; transform: rotate(var(--angle)) translateX(0) scale(.5); }
   70% { opacity: 1; }
-  100% { opacity: 0; transform: rotate(var(--angle)) translateX(var(--distance)) scale(.15); }
+  100% { opacity: 0; transform: rotate(var(--angle)) translateX(var(--distance)) scale(.1); }
 }
 
 @keyframes confetti-fall {
@@ -412,5 +412,13 @@ svg {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+  }
+
+  .cracker-burst,
+  .cracker-burst i,
+  .confetti-piece,
+  .cell.winner {
+    animation-duration: 1.2s !important;
+    animation-iteration-count: 1 !important;
   }
 }
