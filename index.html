@@ -3,13 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tic Tac Toe</title>
+  <meta name="theme-color" content="#090b1a">
+  <title>Neon Tic Tac Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="game">
-    <h1>Tic Tac Toe</h1>
-    <p id="status" aria-live="polite">Player X's turn</p>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="game-shell">
+    <header class="game-header">
+      <div>
+        <p class="eyebrow">Classic game</p>
+        <h1>Tic <span>Tac</span> Toe</h1>
+      </div>
+      <button id="restart" class="icon-button" type="button" aria-label="Restart game" title="Restart game">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 11a8.1 8.1 0 1 1-2.4-5.8L20 7.6M20 3v4.6h-4.6"/>
+        </svg>
+      </button>
+    </header>
+
+    <section class="players" aria-label="Players">
+      <div id="player-x" class="player active">
+        <span class="player-mark x-mark">X</span>
+        <span class="player-name">Player 1</span>
+      </div>
+      <div id="player-o" class="player">
+        <span class="player-mark o-mark">O</span>
+        <span class="player-name">Player 2</span>
+      </div>
+    </section>
+
+    <p id="status" class="status" aria-live="polite">Player 1, make your move</p>
+
     <div id="board" class="board" aria-label="Tic Tac Toe board">
       <button class="cell" data-index="0" aria-label="Top left"></button>
       <button class="cell" data-index="1" aria-label="Top center"></button>
@@ -21,8 +51,15 @@
       <button class="cell" data-index="7" aria-label="Bottom center"></button>
       <button class="cell" data-index="8" aria-label="Bottom right"></button>
     </div>
-    <button id="restart" type="button">Restart Game</button>
+
+    <button id="restart-wide" class="restart-button" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 11a8.1 8.1 0 1 1-2.4-5.8L20 7.6M20 3v4.6h-4.6"/>
+      </svg>
+      New game
+    </button>
   </main>
+
   <script src="script.js"></script>
 </body>
 </html>
