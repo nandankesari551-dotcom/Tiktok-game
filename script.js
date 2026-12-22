@@ -22,24 +22,20 @@ function celebrate() {
 
   for (let burstIndex = 0; burstIndex < 7; burstIndex += 1) {
     setTimeout(() => {
-      const burst = document.createElement("div");
-      burst.className = "cracker-burst";
-      burst.setAttribute("aria-hidden", "true");
-      burst.style.left = `${18 + burstIndex * 16 + (burstIndex % 2) * 4}%`;
-      burst.style.top = `${24 + (burstIndex % 3) * 17}%`;
+      const rocketX = 12 + burstIndex * 13 + (burstIndex % 2) * 4;
+      const burstY = 18 + (burstIndex % 3) * 18;
+      const rocket = document.createElement("div");
+      rocket.className = "firecracker-rocket";
+      rocket.style.setProperty("--rocket-x", `${rocketX}%`);
+      rocket.style.setProperty("--rocket-travel", `${-(88 - burstY)}vh`);
+      rocket.style.setProperty("--rocket-color", colors[burstIndex % colors.length]);
+      document.body.appendChild(rocket);
 
-      for (let i = 0; i < 28; i += 1) {
-        const spark = document.createElement("i");
-        spark.style.setProperty("--angle", `${i * (360 / 28)}deg`);
-        spark.style.setProperty("--distance", `${95 + (i % 6) * 16}px`);
-        spark.style.setProperty("--spark-color", colors[(i + burstIndex) % colors.length]);
-        spark.style.animationDelay = `${(i % 4) * 18}ms`;
-        burst.appendChild(spark);
-      }
-
-      document.body.appendChild(burst);
-      setTimeout(() => burst.remove(), 2200);
-    }, burstIndex * 170);
+      setTimeout(() => {
+        rocket.remove();
+        launchFirecrackerBurst(`${rocketX}%`, `${burstY}%`, colors[burstIndex % colors.length], burstIndex);
+      }, 720);
+    }, burstIndex * 220);
   }
 
   for (let i = 0; i < 140; i += 1) {
@@ -56,6 +52,56 @@ function celebrate() {
   }
 }
 
+function launchFirecrackerBurst(left, top, color, burstIndex) {
+  const explosion = document.createElement("div");
+  explosion.className = "firecracker-explosion";
+  explosion.style.left = left;
+  explosion.style.top = top;
+  explosion.style.setProperty("--burst-color", color);
+
+  const flash = document.createElement("i");
+  flash.className = "explosion-flash";
+  explosion.appendChild(flash);
+
+  const rings = document.createElement("i");
+  rings.className = "explosion-ring";
+  explosion.appendChild(rings);
+
+  for (let i = 0; i < 36; i += 1) {
+    const spark = document.createElement("i");
+    spark.className = "firecracker-spark";
+    spark.style.setProperty("--angle", `${i * (360 / 36)}deg`);
+    spark.style.setProperty("--distance", `${130 + (i % 8) * 18}px`);
+    spark.style.setProperty("--spark-color", i % 3 === 0 ? "#ffffff" : color);
+    spark.style.animationDelay = `${(i % 5) * 12}ms`;
+    explosion.appendChild(spark);
+  }
+
+  for (let i = 0; i < 10; i += 1) {
+    const trail = document.createElement("i");
+    trail.className = "firecracker-trail";
+    trail.style.setProperty("--angle", `${i * 36 + burstIndex * 9}deg`);
+    trail.style.setProperty("--trail-color", i % 2 ? color : "#ffffff");
+    trail.style.animationDelay = `${i * 18}ms`;
+    explosion.appendChild(trail);
+  }
+
+  document.body.appendChild(explosion);
+  setTimeout(() => explosion.remove(), 2400);
+
+  for (let i = 0; i < 3; i += 1) {
+    setTimeout(() => {
+      const burst = document.createElement("div");
+      burst.className = "cracker-burst echo-burst";
+      burst.setAttribute("aria-hidden", "true");
+      burst.style.left = left;
+      burst.style.top = top;
+      document.body.appendChild(burst);
+      setTimeout(() => burst.remove(), 1600);
+    }, i * 100);
+  }
+}
+
 function restart() {
   board.fill("");
   currentPlayer = "X";
@@ -69,7 +115,7 @@ function restart() {
     cell.disabled = false;
   });
 
-  document.querySelectorAll(".cracker-burst, .confetti-piece").forEach((piece) => piece.remove());
+  document.querySelectorAll(".cracker-burst, .confetti-piece, .firecracker-rocket, .firecracker-explosion").forEach((piece) => piece.remove());
   updateActivePlayer();
 }
 
