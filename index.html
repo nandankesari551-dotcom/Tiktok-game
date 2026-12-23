@@ -10,12 +10,54 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home-active">
   <div class="star-field" aria-hidden="true"></div>
   <div class="ambient ambient-one" aria-hidden="true"></div>
   <div class="ambient ambient-two" aria-hidden="true"></div>
-  <div id="root">
+  <section id="home-screen" class="home-screen" aria-label="Game home screen">
+    <header class="home-hud">
+      <div class="hud-pill"><span class="hud-avatar">3</span><span>Home</span><small>153</small></div>
+    </header>
+
+    <h1 class="game-title">tic-tac-toe</h1>
+
+    <div class="home-stage" aria-hidden="true">
+      <div class="mascot">
+        <div class="mascot-ear left"></div>
+        <div class="mascot-ear right"></div>
+        <div class="mascot-head">
+          <div class="mascot-eye left"></div>
+          <div class="mascot-eye right"></div>
+          <div class="mascot-muzzle">
+            <div class="mascot-nose"></div>
+            <div class="mascot-smile"></div>
+          </div>
+        </div>
+        <div class="mascot-body">
+          <div class="mascot-belly"></div>
+        </div>
+      </div>
+      <div class="stage-platform"></div>
+    </div>
+
+    <nav class="home-actions" aria-label="Game menu">
+      <button class="round-action menu-action" type="button" aria-label="Menu"><span></span></button>
+      <button class="round-action" type="button" aria-label="Settings">⚙</button>
+      <button class="round-action" type="button" aria-label="Messages">✉</button>
+    </nav>
+    <div class="home-notification" aria-hidden="true">1</div>
+    <button class="apps-button" type="button" aria-label="Apps">
+      <i></i><i></i><i></i><i></i>
+    </button>
+
+    <footer class="home-footer">
+      <button id="play-button" class="play-button" type="button">Play</button>
+    </footer>
+  </section>
+
+  <div id="root" hidden>
     <main class="game-shell">
+      <button id="home-button" class="home-button" type="button" aria-label="Return to home">‹</button>
       <header class="game-header">
         <div><p class="eyebrow">Classic game</p><h1>Tic <span>Tac</span> Toe</h1></div>
         <button class="icon-button restart" type="button" aria-label="Restart game">↻</button>

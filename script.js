@@ -11,8 +11,26 @@ const playerX = document.getElementById("player-x");
 const playerO = document.getElementById("player-o");
 const emojiXInput = document.getElementById("emoji-x");
 const emojiOInput = document.getElementById("emoji-o");
+const homeScreen = document.getElementById("home-screen");
+const gameRoot = document.getElementById("root");
+const playButton = document.getElementById("play-button");
+const homeButton = document.getElementById("home-button");
 let currentPlayer = "X";
 let gameActive = true;
+
+playButton.addEventListener("click", () => {
+  homeScreen.hidden = true;
+  gameRoot.hidden = false;
+  document.body.classList.remove("home-active");
+  document.body.classList.add("game-open");
+});
+
+homeButton.addEventListener("click", () => {
+  gameRoot.hidden = true;
+  homeScreen.hidden = false;
+  document.body.classList.remove("game-open");
+  document.body.classList.add("home-active");
+});
 
 function getPlayerEmoji(player) {
   const input = player === "X" ? emojiXInput : emojiOInput;
